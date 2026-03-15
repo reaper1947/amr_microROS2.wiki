@@ -42,16 +42,15 @@ ROS2 /odom
 ```
 
 # Explanation
-```bash
-   Component	        Function
-ROS2	          High level robot control
-cmd_vel	Velocity  command
-micro-ROS Agent	  Bridge between ROS2 and microcontroller
-Microcontroller	  Executes motor control
-Motor Driver	  Drives motors
-Encoder	Measures  wheel movement
-Odometry	  Robot position estimation
-```
+| Component | Function |
+|-----------|----------|
+| ROS2 | High level robot control |
+| cmd_vel | Velocity command |
+| micro-ROS Agent | Bridge between ROS2 and microcontroller |
+| Microcontroller | Executes motor control |
+| Motor Driver | Drives motors |
+| Encoder | Measures wheel movement |
+| Odometry | Robot position estimation |
 
 # 2. Repository Structure
 
@@ -303,60 +302,32 @@ This project can run on multiple microcontrollers.
 
 Comparison between Arduino Mega, ESP32, and Teensy 4.1:
 
-```bash
-Feature	        Arduino Mega	   ESP32	Teensy 4.1
-CPU	          8-bit AVR	  32-bit          Xtensa ARM Cortex-M7
-Clock Speed	  16 MHz	  240 MHz	  600 MHz
-RAM	          8 KB	          ~520 KB	  1 MB
-Flash	          256 KB	  ~4 MB	          8 MB
-GPIO	          54	          ~34	          ~55
-WiFi	          No	          Yes	          No
-Bluetooth	  No	          Yes	          No
-USB Host	  No	          No	          Yes
-Typical Cost	  Low	          Low	          Medium
-```
+| Feature | Arduino Mega | ESP32 | Teensy 4.1 |
+|--------|--------------|-------|------------|
+| CPU | 8-bit AVR | 32-bit Xtensa | ARM Cortex-M7 |
+| Clock Speed | 16 MHz | 240 MHz | 600 MHz |
+| RAM | 8 KB | ~520 KB | 1 MB |
+| Flash | 256 KB | ~4 MB | 8 MB |
+| GPIO | 54 | ~34 | ~55 |
+| WiFi | No | Yes | No |
+| Bluetooth | No | Yes | No |
+| USB Host | No | No | Yes |
+| Typical Cost | Low | Low | Medium |
+
 # 12. Advantages and Disadvantages
-Arduino Mega
-Advantages
-Very stable
-Large number of GPIO pins
-Easy for beginners
-Compatible with many shields
-Disadvantages
-Very slow CPU
-Very limited RAM
-No WiFi or Bluetooth
-Not suitable for complex robotics systems
+| Board | Advantages | Disadvantages |
+|------|------------|--------------|
+| **Arduino Mega** | - Very stable<br>- Large number of GPIO pins<br>- Easy for beginners<br>- Compatible with many shields | - Very slow CPU<br>- Very limited RAM<br>- No WiFi or Bluetooth<br>- Not suitable for complex robotics systems |
+| **ESP32** | - Powerful CPU<br>- Built-in WiFi<br>- Built-in Bluetooth<br>- Large RAM<br>- Low cost | - 3.3V logic<br>- Slightly more complex setup<br>- Real-time timing less deterministic |
+| **Teensy 4.1** | - Extremely fast CPU (600 MHz)<br>- Large RAM<br>- Excellent for real-time control<br>- High-performance USB | - No built-in WiFi<br>- Higher cost<br>- 3.3V logic |
 
-
-ESP32
-Advantages
-Powerful CPU
-Built-in WiFi
-Built-in Bluetooth
-Large RAM
-Low cost
-Disadvantages
-3.3V logic
-Slightly more complex setup
-Real-time timing less deterministic
-
-Teensy 4.1
-Advantages
-Extremely fast CPU (600 MHz)
-Large RAM
-Excellent for real-time control
-High-performance USB
-Disadvantages
-No built-in WiFi
-Higher cost
-3.3V logic
 
 # 13. Recommended Usage
-Application	           Recommended Board
-Basic robot control	     Arduino Mega
-micro-ROS integration	         ESP32
-High-performance robotics      Teensy 4.1
+| Application | Recommended Board |
+|-------------|------------------|
+| Basic robot control | Arduino Mega |
+| micro-ROS integration | ESP32 |
+| High-performance robotics | Teensy 4.1 |
 
 ---
 ### For most ROS2 mobile robot projects, ESP32 provides the best balance between performance, cost, and connectivity.
